@@ -243,6 +243,13 @@ export function Timetable({
                           </div>
                         ) : null;
                       })()}
+                      {s.topics && s.topics.length > 0 ? (
+                        <ul className="space-y-0.5 overflow-hidden pl-1 text-[10px] leading-tight text-foreground/80">
+                          {s.topics.map((t) => (
+                            <li key={t} className="truncate">• {t}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                       <div className="mono-code pl-1 text-[10px] text-muted-foreground">
                         {s.startTime}-{s.endTime}
                         {s.sessionLead && h > 60 ? ` · ${s.sessionLead}` : ""}

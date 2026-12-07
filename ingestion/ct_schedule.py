@@ -150,7 +150,7 @@ def _session(meeting, room, day, s, e, topic, items, codes, source, cell, note=N
         startTime=_fmt(s), endTime=_fmt(e), roomId=room.roomId, roomName=room.roomName,
         topic=topic[:160], topicKey=_key(topic.lower())[:8], agendaItems=list(dict.fromkeys(codes)),
         agendaBreakdown=[AgendaSlot(code=c, label=topic) for c in dict.fromkeys(codes)],
-        mode="online", note=" · ".join([*items, *([note] if note else [])]) or None,
+        mode="online", note=note or None, topics=[i for i in items if i],
         sources=[SessionSourceRef(sourceId=source.sourceId, contributed=list(dict.fromkeys(codes)), cell=cell)],
         derivation="ct-chair-notes",
     )

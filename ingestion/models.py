@@ -161,6 +161,8 @@ class Session:
     kind: SessionKind = "session"
     status: SessionStatus = "scheduled"
     note: str | None = None
+    # Topics the chair listed for the block, in order (e.g. CT day plan bullets).
+    topics: list[str] = field(default_factory=list)
     sources: list[SessionSourceRef] = field(default_factory=list)
     # --- canonicalization metadata (see canonical_schedule.py) ---------------
     derivation: str | None = None

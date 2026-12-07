@@ -114,6 +114,8 @@ export interface Session {
   kind: SessionKind;
   status: SessionStatus;
   note?: string;
+  /** Topics the chair listed for this block, in order */
+  topics?: string[];
   sources: SessionSourceRef[];
 
   /** How the canonical block was derived from the schedule documents */

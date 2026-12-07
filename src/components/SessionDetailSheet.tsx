@@ -199,6 +199,16 @@ export function SessionDetailSheet({
                   </p>
                 </section>
               ) : null}
+              {session.topics && session.topics.length > 0 ? (
+                <section>
+                  <h3 className="mb-1 text-sm font-semibold">Topics</h3>
+                  <ul className="list-disc space-y-1 pl-5 text-sm">
+                    {session.topics.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
               {session.note ? <p className="text-sm text-muted-foreground">{session.note}</p> : null}
             </div>
           </>
