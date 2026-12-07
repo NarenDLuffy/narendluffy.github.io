@@ -1,21 +1,27 @@
-# Get more visitors to 3GPP Companion
+# Add CT Plenary schedule
 
-## What the numbers show (Nov 16–23, 2026)
-- 527 visits. Most were direct (460), 63 came from links, 4 from search or AI tools, and none from social.
-- Traffic peaks during meeting week. People mostly use Schedule, Home and My agenda.
-- Your visitors are 3GPP delegates, a small, well-defined group. Word of mouth inside companies works best for them, not ads or SEO.
+## What I found
+- **Readme slides (CT#114):** before the meeting the source is the meeting's own folder (`tsg_ct/TSG_CT/CT_114_Boston-2026-12/`), with the agenda in CP-263001. During the meeting, chair notes are released one after another in `Meetings_3GPP_SYNC/CT/Inbox` (CP-263004, then 263005, then 263006). This matches the before/during folder rule the app already uses.
+- **Chair-notes DOCX:** one large table (AI, Tdoc, Type, Title, Source, Rel, Work Item, Result, Comments). The row with Type "agenda" and Title "Proposed Agenda" has the time plan in its Comments:
+  - Monday 09:00 EST and Tuesday 09:00 EST, each followed by a bullet list of topics
+  - Opening Monday 09:00; closing Tuesday about 17:30 EST
+  - Joint 6G session (RAN/SA/CT) on Tuesday 12:30–13:30 EST
+- **Not in the source:** times for each topic and lunch or coffee breaks. Following the "never invent times" rule, each day becomes one main-room block from 09:00 to 17:30, with its topic list in that order and no made-up times. The joint session gets its own block from 12:30 to 13:30.
+- **Agenda items:** the table's AI column (2, 4, 7, 20.3, 20.60 …), with titles from the heading rows. The Day 2 line "Block approval of Agenda Items 8–18" links to those codes.
+- **Drafts:** `CT/Inbox/Drafts` is empty right now. The plan is to link folders by agenda code in the folder name, then by Tdoc number (CP-26xxxx → its row's AI), then by work-item acronym. This reuses the SA matcher.
 
-## Ranked actions
-1. **Share with each working group during its meeting week.** Post a short message in delegate chats (Teams/WeChat/email) a few days before RAN1/RAN2/RAN3/RAN4/SA1/SA2/RAN Plenary meetings start. Each message gets a tagged link (utm_source=teams, utm_medium=social) so we can see which posts bring people in.
-2. **Ask early users to pass it on.** Send a two-line message to 5–10 colleagues who already use it, asking each to share it with one delegate from another group. Include a feedback question: "What stopped you from using it in the room?"
-3. **Ask chairs/secretaries for permission to mention it.** A short note asking whether a link can go in the meeting-arrangements reflector mail or the chair notes. Only after they agree.
-4. **LinkedIn post after a meeting week**, with a screenshot of the Now page and real usage numbers (e.g. "used by ~100 delegates per day at RAN1#127").
-5. **Small app fix:** add a "Share with a colleague" button on Schedule (copies the tagged link), so sharing happens at the moment people find the app useful.
-6. Later: decide on the 3gpplive.net vs ran1.app domain before promoting it widely, so links don't change after people save them.
+## What gets built
+1. A new CT Plenary reader that picks the newest chair-notes file (highest CP number, `-inter` version preferred over `-local`). It reads the Proposed Agenda comments to get the day/time blocks, the joint session and the time zone, and the table to get agenda items and titles.
+2. "CT Plenary" added to the group dropdown, with meeting discovery from the TSG_CT folders and a meeting-week switch to Meetings Sync CT/Inbox.
+3. Drafts links for CT using the matching order above.
+4. A Help page section and colleague pointers for CT.
+5. Tests: the time-plan parser gives Mon/Tue blocks from 09:00 to 17:30 and the joint session from 12:30 to 13:30; Tdoc→agenda linking works; no invented sub-times.
+6. Build CT#114 from the real CP-263005 file and check it in the browser.
 
-Skipped: paid ads and SEO (the audience is too small and specialised; almost nobody searches for this).
+## Open assumption
+Each day shows as one block covering the whole day, because the chair gives no time per topic. If you want a different layout, such as morning and afternoon halves, tell me before approving.
 
-## What I'll deliver after approval
-- Ready-to-paste messages for steps 1–4, with tagged links.
-- The share button (step 5).
-- Saved research and plan notes in Files.
+## Technical details
+- New `ingestion/ct_schedule.py` modelled on `ranp_schedule.py`; register it in `groups.py`, the schedule workflows (data-refresh group) and frontend group config.
+- EST maps to America/New_York through meetingTimeZone().
+- Drafts matching extends `draft_tracker/sa_tdocs.py` with a CP prefix and a Tdoc→AI map built from the chair table.
