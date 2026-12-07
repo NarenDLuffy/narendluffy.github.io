@@ -40,6 +40,8 @@ GROUPS: dict[str, WorkingGroup] = {
     #: SA1: chair Q0–Q5 grid in Inbox/agenda (sa1_schedule.py).
     "SA1": WorkingGroup("SA1", 384, "sa1", "SA1", "sa1_grid"),
     "SA2": WorkingGroup("SA2", 385, "sa2", "SA2", "session_plan"),
+    #: TSG CT plenary: chair notes table (CP-<yy>300N zip) in CT/Inbox (ct_schedule.py).
+    "CT": WorkingGroup("CT", 649, "ct", "CT", "ct_notes"),
 }
 
 

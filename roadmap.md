@@ -42,3 +42,5 @@
 - [x] SA2 session plan reader (SA2#167–#178 built)
 - [x] SA1 chair grid reader (SA1#116 built)
 - [x] Drafts Activity view (threads, versions, Summary #N milestones)
+
+- [x] CT Plenary schedule (chair notes + per-item comment times) and CT Drafts links

@@ -2,14 +2,14 @@ import { useSyncExternalStore } from "react";
 import type { Meeting, WorkingGroup } from "@/types/meeting";
 
 /**
- * The working group the user follows (RAN Plenary, RAN1–RAN4, SA1, SA2). Every page reads the
+ * The working group the user follows (RAN Plenary, RAN1–RAN4, SA1, SA2, CT Plenary). Every page reads the
  * meetings of the chosen group only; the choice is remembered per device.
  */
-export const WORKING_GROUPS: WorkingGroup[] = ["RAN", "RAN1", "RAN2", "RAN3", "RAN4", "SA1", "SA2"];
+export const WORKING_GROUPS: WorkingGroup[] = ["RAN", "RAN1", "RAN2", "RAN3", "RAN4", "SA1", "SA2", "CT"];
 
 /** Display name: the plenary reads better spelled out. */
 export function groupLabel(group: WorkingGroup): string {
-  return group === "RAN" ? "RAN Plenary" : group;
+  return group === "RAN" ? "RAN Plenary" : group === "CT" ? "CT Plenary" : group;
 }
 
 const KEY = "ran1live.workingGroup";
@@ -24,6 +24,7 @@ export function groupOfMeeting(meeting: Pick<Meeting, "slug" | "workingGroup"> |
   if (slug.startsWith("sa1-")) return "SA1";
   if (slug.startsWith("sa2-")) return "SA2";
   if (slug.startsWith("ran-")) return "RAN";
+  if (slug.startsWith("ct-")) return "CT";
   return "RAN1";
 }
 
@@ -31,7 +32,7 @@ export function getWorkingGroup(): WorkingGroup {
   if (typeof window === "undefined") return "RAN1";
   try {
     const v = window.localStorage.getItem(KEY);
-    return v === "RAN" || v === "RAN2" || v === "RAN3" || v === "RAN4" || v === "SA1" || v === "SA2" ? v : "RAN1";
+    return v === "RAN" || v === "RAN2" || v === "RAN3" || v === "RAN4" || v === "SA1" || v === "SA2" || v === "CT" ? v : "RAN1";
   } catch {
     return "RAN1";
   }

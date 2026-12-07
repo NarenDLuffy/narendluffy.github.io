@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T16:28:10.653933Z",
+  "generatedAt": "2026-12-07T23:50:16.763762Z",
   "meetings": [
     {
       "id": "ran-122",
@@ -515,6 +515,23 @@
       "workingGroup": "RAN"
     },
     {
+      "id": "ct-119",
+      "slug": "ct-119",
+      "name": "CT#119",
+      "type": "regular",
+      "startDate": "2028-03-06",
+      "endDate": "2028-03-07",
+      "timezone": "Asia/Seoul",
+      "status": "upcoming",
+      "meetingNumber": 119,
+      "city": "South Korea",
+      "country": "KR",
+      "schedulePublished": false,
+      "sources": {},
+      "lastIngestedAt": "2026-12-07T23:49:54Z",
+      "workingGroup": "CT"
+    },
+    {
       "id": "ran1-132",
       "slug": "ran1-132",
       "name": "RAN1#132",
@@ -622,6 +639,23 @@
       "sources": {},
       "lastIngestedAt": "2026-12-07T16:28:04Z",
       "workingGroup": "RAN"
+    },
+    {
+      "id": "ct-118",
+      "slug": "ct-118",
+      "name": "CT#118",
+      "type": "regular",
+      "startDate": "2027-12-06",
+      "endDate": "2027-12-07",
+      "timezone": "America/New_York",
+      "status": "upcoming",
+      "meetingNumber": 118,
+      "city": "Atlanta",
+      "country": "US",
+      "schedulePublished": false,
+      "sources": {},
+      "lastIngestedAt": "2026-12-07T23:49:54Z",
+      "workingGroup": "CT"
     },
     {
       "id": "ran1-131",
@@ -830,6 +864,23 @@
       "workingGroup": "RAN"
     },
     {
+      "id": "ct-117",
+      "slug": "ct-117",
+      "name": "CT#117",
+      "type": "regular",
+      "startDate": "2027-09-20",
+      "endDate": "2027-09-21",
+      "timezone": "Asia/Kolkata",
+      "status": "upcoming",
+      "meetingNumber": 117,
+      "city": "India",
+      "country": "IN",
+      "schedulePublished": false,
+      "sources": {},
+      "lastIngestedAt": "2026-12-07T23:49:54Z",
+      "workingGroup": "CT"
+    },
+    {
       "id": "ran1-130",
       "slug": "ran1-130",
       "name": "RAN1#130",
@@ -949,6 +1000,23 @@
       "sources": {},
       "lastIngestedAt": "2026-12-07T16:28:03Z",
       "workingGroup": "RAN"
+    },
+    {
+      "id": "ct-116",
+      "slug": "ct-116",
+      "name": "CT#116",
+      "type": "regular",
+      "startDate": "2027-06-14",
+      "endDate": "2027-06-15",
+      "timezone": "Asia/Chongqing",
+      "status": "upcoming",
+      "meetingNumber": 116,
+      "city": "China",
+      "country": "CN",
+      "schedulePublished": false,
+      "sources": {},
+      "lastIngestedAt": "2026-12-07T23:49:54Z",
+      "workingGroup": "CT"
     },
     {
       "id": "ran1-129",
@@ -1157,6 +1225,23 @@
       "workingGroup": "RAN"
     },
     {
+      "id": "ct-115",
+      "slug": "ct-115",
+      "name": "CT#115",
+      "type": "regular",
+      "startDate": "2027-03-15",
+      "endDate": "2027-03-16",
+      "timezone": "Europe/Brussels",
+      "status": "upcoming",
+      "meetingNumber": 115,
+      "city": "Rotterdam",
+      "country": "NL",
+      "schedulePublished": false,
+      "sources": {},
+      "lastIngestedAt": "2026-12-07T23:49:54Z",
+      "workingGroup": "CT"
+    },
+    {
       "id": "sa2-179",
       "slug": "sa2-179",
       "name": "SA2#179",
@@ -1280,6 +1365,27 @@
       },
       "lastIngestedAt": "2026-12-07T16:28:02Z",
       "workingGroup": "RAN"
+    },
+    {
+      "id": "ct-114",
+      "slug": "ct-114",
+      "name": "CT#114",
+      "type": "regular",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-08",
+      "timezone": "America/New_York",
+      "status": "active",
+      "meetingNumber": 114,
+      "city": "Boston",
+      "country": "US",
+      "schedulePublished": true,
+      "sources": {
+        "meetingFolder": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_114_Boston-2026-12/",
+        "inbox": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_114_Boston-2026-12/Inbox/",
+        "agenda": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_114_Boston-2026-12/Agenda/"
+      },
+      "lastIngestedAt": "2026-12-07T23:50:16Z",
+      "workingGroup": "CT"
     },
     {
       "id": "sa2-178",
@@ -1490,6 +1596,27 @@
       "workingGroup": "RAN"
     },
     {
+      "id": "ct-113",
+      "slug": "ct-113",
+      "name": "CT#113",
+      "type": "regular",
+      "startDate": "2026-09-14",
+      "endDate": "2026-09-15",
+      "timezone": "Europe/Brussels",
+      "status": "completed",
+      "meetingNumber": 113,
+      "city": "Madrid",
+      "country": "ES",
+      "schedulePublished": false,
+      "sources": {
+        "meetingFolder": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_113_Madrid-2026-09/",
+        "inbox": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_113_Madrid-2026-09/Inbox/",
+        "agenda": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_113_Madrid-2026-09/Agenda/"
+      },
+      "lastIngestedAt": "2026-12-07T23:49:51Z",
+      "workingGroup": "CT"
+    },
+    {
       "id": "ran1-126",
       "slug": "ran1-126",
       "name": "RAN1#126",
@@ -1591,6 +1718,27 @@
       },
       "lastIngestedAt": "2026-11-23T13:11:27Z",
       "workingGroup": "RAN"
+    },
+    {
+      "id": "ct-112",
+      "slug": "ct-112",
+      "name": "CT#112",
+      "type": "regular",
+      "startDate": "2026-06-08",
+      "endDate": "2026-06-09",
+      "timezone": "Asia/Kuala_Lumpur",
+      "status": "completed",
+      "meetingNumber": 112,
+      "city": "Singapore",
+      "country": "SG",
+      "schedulePublished": false,
+      "sources": {
+        "meetingFolder": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_112_Singapore-2026-06/",
+        "inbox": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_112_Singapore-2026-06/Inbox/",
+        "agenda": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_112_Singapore-2026-06/Agenda/"
+      },
+      "lastIngestedAt": "2026-12-07T23:49:50Z",
+      "workingGroup": "CT"
     },
     {
       "id": "sa2-175",
@@ -1758,6 +1906,27 @@
       "workingGroup": "RAN"
     },
     {
+      "id": "ct-111",
+      "slug": "ct-111",
+      "name": "CT#111",
+      "type": "regular",
+      "startDate": "2026-03-09",
+      "endDate": "2026-03-10",
+      "timezone": "Asia/Tokyo",
+      "status": "completed",
+      "meetingNumber": 111,
+      "city": "Fukuoka",
+      "country": "JP",
+      "schedulePublished": false,
+      "sources": {
+        "meetingFolder": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_111_Fukuoka-2026-03/",
+        "inbox": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_111_Fukuoka-2026-03/Inbox/",
+        "agenda": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_111_Fukuoka-2026-03/Agenda/"
+      },
+      "lastIngestedAt": "2026-12-07T23:49:48Z",
+      "workingGroup": "CT"
+    },
+    {
       "id": "ran1-124",
       "slug": "ran1-124",
       "name": "RAN1#124",
@@ -1877,6 +2046,27 @@
       },
       "lastIngestedAt": "2026-11-23T13:11:26Z",
       "workingGroup": "RAN"
+    },
+    {
+      "id": "ct-110",
+      "slug": "ct-110",
+      "name": "CT#110",
+      "type": "regular",
+      "startDate": "2025-12-08",
+      "endDate": "2025-12-09",
+      "timezone": "America/Halifax",
+      "status": "completed",
+      "meetingNumber": 110,
+      "city": "Baltimore",
+      "country": "US",
+      "schedulePublished": false,
+      "sources": {
+        "meetingFolder": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_110_Baltimore-2025-12/",
+        "inbox": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_110_Baltimore-2025-12/Inbox/",
+        "agenda": "https://www.3gpp.org/ftp/tsg_ct/TSG_CT/CT_110_Baltimore-2025-12/Agenda/"
+      },
+      "lastIngestedAt": "2026-12-07T23:49:46Z",
+      "workingGroup": "CT"
     },
     {
       "id": "ran1-123",

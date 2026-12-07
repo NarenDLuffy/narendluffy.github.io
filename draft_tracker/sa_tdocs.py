@@ -16,7 +16,7 @@ from __future__ import annotations
 import io
 import re
 
-TDOC_RE = re.compile(r"(?<![0-9])(S[1-6])-(\d{6,7})", re.I)
+TDOC_RE = re.compile(r"(?<![0-9])(S[1-6]|(?<![A-Z])CP)-(\d{6,7})", re.I)
 SHORT_RE = re.compile(r"(?:was|rev(?:ision)?(?:\s*of)?|-)[\s_-]*(?:S[1-6]-)?((?:\d{4,5})(?:[_\s]\d{4,5})*)(?!\d)", re.I)
 
 
@@ -63,6 +63,9 @@ def _key(s: str) -> str:
 
 
 def folder_code(name: str, codes: dict[str, str]) -> str | None:
+    lead = re.match(r"^\s*(?:AI\s*)?(\d+(?:\.\d+)*)(?=[\s_\-]|$)", name, re.I)
+    if lead and lead.group(1) in codes:
+        return lead.group(1)  # CT: folder named by its agenda item
     rel = re.match(r"^\s*R(\d{2})\s+", name, re.I)
     rest = name[rel.end():] if rel else name
     rest = re.sub(r"\(?\b(SID|WID)\b\)?", " ", rest, flags=re.I)

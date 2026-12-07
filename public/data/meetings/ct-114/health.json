@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "meetingId": "ct-114",
+  "schedule": {
+    "state": "ok",
+    "lastSuccessAt": "2026-12-07T23:50:16Z",
+    "lastAttemptAt": "2026-12-07T23:50:16Z",
+    "sessionCount": 4,
+    "roomCount": 1,
+    "dates": [
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "sourceCount": 1,
+    "sources": [
+      {
+        "label": "CT chair notes",
+        "fileName": "CP-263005.zip",
+        "origin": "public"
+      }
+    ],
+    "draftOnly": false,
+    "gaps": [],
+    "coarser": [],
+    "shortBlockCount": 0,
+    "conflictCount": 0,
+    "lowConfidenceCount": 0
+  },
+  "remoteFtp": {
+    "state": "skipped-no-credentials",
+    "host": null,
+    "credentials": false
+  },
+  "warnings": [
+    {
+      "level": "warn",
+      "text": "No draft index has been published for this meeting yet."
+    },
+    {
+      "level": "warn",
+      "text": "Remote meeting FTP login is not saved in GitHub (MEETING_FTP_USER / MEETING_FTP_PASS), so the venue copy is never read."
+    }
+  ],
+  "updatedAt": "2026-12-07T23:50:26Z",
+  "drafts": {
+    "state": "baseline",
+    "lastSuccessAt": "2026-12-07T23:50:26Z",
+    "source": "3GPP sync mirror",
+    "artifactCount": 0,
+    "hiddenCount": 0,
+    "folderCount": 1,
+    "readFolderCount": 1,
+    "eventCount": 0
+  }
+}

@@ -21,6 +21,7 @@ export const SYNC_ROOT_PREFIXES = [SYNC_ROOT_PREFIX, "https://www.3gpp.org/ftp/M
   "https://www.3gpp.org/ftp/Meetings_3GPP_SYNC/RAN4/",
   "https://www.3gpp.org/ftp/Meetings_3GPP_SYNC/SA1/",
   "https://www.3gpp.org/ftp/Meetings_3GPP_SYNC/SA2/",
+  "https://www.3gpp.org/ftp/Meetings_3GPP_SYNC/CT/",
 ];
 
 const REQUEST_TIMEOUT_MS = 8_000;

@@ -4,17 +4,17 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/help")({
   head: () => ({
     meta: [
-      { title: "How to use 3GPP Companion — RAN1–RAN4, SA1, SA2 and RAN Plenary guide" },
+      { title: "How to use 3GPP Companion — RAN1–RAN4, SA1, SA2, RAN Plenary and CT Plenary guide" },
       {
         name: "description",
         content:
-          "A short RAN1–RAN4, SA1, SA2 and RAN Plenary guide: schedules, drafts, my agenda, rooms and colleague presence — no account needed.",
+          "A short RAN1–RAN4, SA1, SA2, RAN Plenary and CT Plenary guide: schedules, drafts, my agenda, rooms and colleague presence — no account needed.",
       },
-      { property: "og:title", content: "How to use 3GPP Companion for RAN Plenary, RAN1–RAN4, SA1 and SA2" },
+      { property: "og:title", content: "How to use 3GPP Companion for RAN Plenary, RAN1–RAN4, SA1, SA2 and CT Plenary" },
       {
         property: "og:description",
         content:
-          "How to follow a RAN Plenary, RAN1–RAN4, SA1 or SA2 meeting week with schedules, drafts, rooms and colleague alerts.",
+          "How to follow a RAN Plenary, RAN1–RAN4, SA1, SA2 or CT Plenary meeting week with schedules, drafts, rooms and colleague alerts.",
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
@@ -86,7 +86,7 @@ function HelpPage() {
             <li>Spot breaks from cell colours and keep unplaced text as notes.</li>
           </ul>
         </Section>
-        <Section title="Choose RAN Plenary, RAN1, RAN2, RAN3, RAN4, SA1 or SA2">
+        <Section title="Choose RAN Plenary, RAN1, RAN2, RAN3, RAN4, SA1, SA2 or CT Plenary">
           <p>
             Use the <strong>working group dropdown</strong> (e.g. "RAN1 ▾") at the top of any page.
             The whole app
@@ -129,10 +129,17 @@ function HelpPage() {
               <strong>SA1</strong> reads the chair's Q0–Q5 week grid in <code>SA1/Inbox/agenda</code>{" "}
               (the "Breakout sessions schedule" or the weekday table in "Agenda for SA1#&lt;n&gt;",
               whichever was saved last): Plenary / Breakout 1 and Breakout 2 lanes, a line such as
-              "(19:15-20:30)" gets its own block, and agenda numbers come from lines like "7.4.3 AI".
+              "(19:15-20:30)" gets its own block, and agenda numbers come from lines like "7.4.3 AI".{" "}
+              <strong>CT Plenary</strong> reads the CT chair's notes (the <code>CP-…</code> zip in{" "}
+              <code>CT/Inbox</code>, e.g. CP-263004, then 263005, 263006): the "Proposed Agenda" row's
+              comments give each day (09:00 to the stated end) with its topic list, and the joint
+              RAN/SA/CT session. Every agenda item's Comments are read too: a written time range
+              gets its own block, a joint-session mention links that item to the joint block, and a
+              single time ("closes by 17h30 on Tuesday") is shown as a note on that day. CT Drafts
+              link by agenda number in the folder name or by CP tdoc number.
             </li>
             <li>
-              Drafts come from each group's own inbox. RAN2, RAN3, RAN4, SA1 and SA2 use <code>Inbox/Drafts</code>{" "}
+              Drafts come from each group's own inbox. RAN2, RAN3, RAN4, SA1, SA2 and CT use <code>Inbox/Drafts</code>{" "}
               with a capital D.
             </li>
             <li>
@@ -360,7 +367,7 @@ function HelpPage() {
 
         <Section title="Meetings">
           <p>
-            Switch meetings within the working group selected at the top. RAN Plenary, RAN1–RAN4, SA1 and SA2 meetings are
+            Switch meetings within the working group selected at the top. RAN Plenary, RAN1–RAN4, SA1, SA2 and CT Plenary meetings are
             discovered from the official 3GPP portal, so past meetings stay browsable and the next
             one appears automatically — the current meeting is selected for you.
           </p>

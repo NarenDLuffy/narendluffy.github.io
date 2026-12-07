@@ -20,7 +20,9 @@ def validate(bundle: ScheduleBundle, previous: dict | None = None) -> list[str]:
     schedule_claimed = bundle.meeting.schedulePublished or bool(bundle.sessions)
 
     if schedule_claimed:
-        if len(bundle.sessions) < MIN_SESSIONS:
+        # CT Plenary is a two-day meeting written as one block per day.
+        floor = 2 if bundle.meeting.slug.startswith("ct-") else MIN_SESSIONS
+        if len(bundle.sessions) < floor:
             errors.append(f"only {len(bundle.sessions)} sessions parsed")
 
         if not bundle.rooms:

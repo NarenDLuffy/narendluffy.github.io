@@ -137,7 +137,13 @@ def all_portal_meetings():
     found = []
     for key in GROUPS:
         try:
-            found.extend(fetch_meetings("2025-01-01", "2028-12-31", key))
+            rows = fetch_meetings("2025-01-01", "2028-12-31", key)
+            # The portal can list one meeting twice (CT#112); keep the entry with a folder.
+            best: dict = {}
+            for m in rows:
+                if m.slug not in best or (m.folder_url and not best[m.slug].folder_url):
+                    best[m.slug] = m
+            found.extend(best.values())
         except Exception as exc:  # noqa: BLE001
             print(f"{key}: portal unavailable: {exc}", file=sys.stderr)
     return found
@@ -167,6 +173,10 @@ def build_for(pm) -> ScheduleBundle:
         from .sa2_schedule import build_bundle as build_sa2
 
         return build_sa2(pm)
+    if GROUPS[pm.group].schedule_style == "ct_notes":
+        from .ct_schedule import build_bundle as build_ct
+
+        return build_ct(pm)
     if GROUPS[pm.group].schedule_style == "time_plan":
         from .ranp_schedule import build_bundle as build_ranp
 

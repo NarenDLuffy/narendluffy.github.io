@@ -202,7 +202,7 @@ def main() -> int:
                 _ran2_resolver(slug) if wg.key == "RAN2"
                 else _ran3_resolver(slug) if wg.key == "RAN3"
                 else _ran4_resolver(slug) if wg.key == "RAN4"
-                else _sa_resolver(slug, wg.key) if wg.key in ("SA1", "SA2") else None
+                else _sa_resolver(slug, wg.key) if wg.key in ("SA1", "SA2", "CT") else None
             ),
             monitoring=meeting.get("status") != "completed",
             config=ScanConfig(hash_files=args.hash),
