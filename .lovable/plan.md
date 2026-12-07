@@ -15,11 +15,15 @@
 2. "CT Plenary" added to the group dropdown, with meeting discovery from the TSG_CT folders and a meeting-week switch to Meetings Sync CT/Inbox.
 3. Drafts links for CT using the matching order above.
 4. A Help page section and colleague pointers for CT.
-5. Tests: the time-plan parser gives Mon/Tue blocks from 09:00 to 17:30 and the joint session from 12:30 to 13:30; Tdoc→agenda linking works; no invented sub-times.
+5. Tests: the time-plan parser gives Mon/Tue blocks from 09:00 to 17:30 and the joint session from 12:30 to 13:30; Tdoc→agenda linking works; no invented sub-times; comment times for AI 1, 22.7 and 24 are read from the real row text.
 6. Build CT#114 from the real CP-263005 file and check it in the browser.
 
-## Open assumption
-Each day shows as one block covering the whole day, because the chair gives no time per topic. If you want a different layout, such as morning and afternoon halves, tell me before approving.
+## Times from the Comments column (every agenda row is read)
+Each day stays one block. Every row's Comments cell is also searched for a written time or day, and that time is attached to its agenda item. In CP-263005 this finds:
+- **AI 1:** registration from 08:00 Monday, meeting opens at 09:00 EST.
+- **AI 22.7 (6G / FS_6GSpecs):** handled in the joint RAN/SA/CT session, Tuesday 12:30–13:30. The joint block gets code 22.7.
+- **AI 24:** closes when all documents are handled, Tuesday 17:30 at the latest. The comment says "CET", but every other time is EST, so the app uses EST and flags the mismatch on Verify data.
+An item with its own written time becomes its own block inside the day, and that time wins over the day list. A comment with an unreadable time or day blocks the publish and is never skipped silently. Each new chair-notes revision is read again, so times the chair adds later show up automatically.
 
 ## Technical details
 - New `ingestion/ct_schedule.py` modelled on `ranp_schedule.py`; register it in `groups.py`, the schedule workflows (data-refresh group) and frontend group config.
