@@ -31,11 +31,16 @@
   "remoteFtp": {
     "credentials": true
   },
-  "warnings": [],
-  "updatedAt": "2026-12-08T08:32:31Z",
+  "warnings": [
+    {
+      "level": "info",
+      "text": "No remote meeting server address is known for this meeting, so the venue copy is not read. Enter it on the Drafts page."
+    }
+  ],
+  "updatedAt": "2026-12-08T08:32:53Z",
   "drafts": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-08T07:52:42Z",
+    "lastSuccessAt": "2026-12-08T08:32:52Z",
     "source": "3GPP sync mirror",
     "artifactCount": 27,
     "hiddenCount": 0,
