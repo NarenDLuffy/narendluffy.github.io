@@ -72,3 +72,20 @@ def test_deadlines_parsed_with_weekday_check():
     assert d[0]["label"] == "Tdoc submission" and d[0]["date"] == "2026-11-27" and d[0]["time"] == "22:30" and d[0]["zone"] == "UTC"
     assert "warning" in d[1] and "warning" not in d[0]
     assert d[2]["zone"] == "EST" and d[3]["date"] is None
+
+
+def test_chair_notes_found_among_many_newer_delegate_tdocs(monkeypatch):
+    import ingestion.ct_schedule as c
+    import ingestion.live as live
+    urls = [f"https://x/CT/Inbox/CP-26{n}.zip" for n in [3005, 3008, 3009, *range(3220, 3240)]]
+    monkeypatch.setattr(c, "list_folder", lambda f: urls)
+    tried = []
+    monkeypatch.setattr(live, "download_to_temp", lambda u: tried.append(u) or None)
+    from types import SimpleNamespace
+    pm = SimpleNamespace(slug="ct-114", number=114, type="regular", start_date="2026-12-07",
+                         end_date="2026-12-08", timezone="EST", city="Boston", country="US",
+                         folder_url="https://x/CT_114/", group="CT")
+    from datetime import date
+    c.build_bundle(pm, today=date(2026, 12, 8))
+    assert "https://x/CT/Inbox/CP-263005.zip" in tried
+    assert not any("CP-2632" in u for u in tried)

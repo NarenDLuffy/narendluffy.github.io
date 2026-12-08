@@ -338,7 +338,9 @@ def build_bundle(pm: PortalMeeting, *, today: date | None = None, max_tries: int
             print(f"  {f}: {exc}")
     # Chair notes are the meeting's first CP numbers (3001… agenda family); try newest first.
     nums = sorted({n for n, _ in hits})
-    low = set(nums[:12]) if phase in ("before", "after") else set(nums)
+    # Chair notes sit in the agenda family (CP-YY30xx); delegate tdocs (CP-YY32xx…) are
+    # newer and more numerous, so newest-first over everything never reached the notes.
+    low = {n for n in nums if n % 1000 < 100} or set(nums[:12])
     ordered = sorted({(n, u) for n, u in hits if n in low}, reverse=True)
     rooms: list[Room] = []
     sessions: list[Session] = []
