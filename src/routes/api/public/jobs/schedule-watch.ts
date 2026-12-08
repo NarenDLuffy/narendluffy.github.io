@@ -99,7 +99,7 @@ export const Route = createFileRoute("/api/public/jobs/schedule-watch")({
           const sa1 = m.workingGroup === "SA1" || m.slug.startsWith("sa1-");
           const ct = m.workingGroup === "CT" || m.slug.startsWith("ct-");
           const { newest, name } = ct
-            ? await newestIn([CT_INBOX], (n) => /^CP-\d{6}\.zip$/i.test(n))
+            ? await newestIn([CT_INBOX], (n) => /^CP-\d{2}30\d{2}\.zip$/i.test(n))
             : sa1
             ? await newestIn([SA1_AGENDA], (n) => /(breakout.*schedule|agenda for).*\.docx$/i.test(n))
             : sa2
