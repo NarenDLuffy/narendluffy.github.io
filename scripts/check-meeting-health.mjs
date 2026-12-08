@@ -22,7 +22,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
-const DATA = join(ROOT, "public", "data");
+const DATA = arg("--data-dir") ?? join(ROOT, "public", "data");
 // Tight during meeting-week session hours (weekdays 05–19 UTC covers Asian,
 // European and US venues), looser otherwise. An 8-hour silent gap must fail.
 function maxAgeHours(meeting) {

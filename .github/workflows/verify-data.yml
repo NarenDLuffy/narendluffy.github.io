@@ -50,6 +50,9 @@ jobs:
       - name: Public-build data guard
         run: node scripts/check-public-data.mjs
 
+      - name: Meeting health checker tests
+        run: node --test scripts/check-meeting-health.test.mjs
+
       - uses: oven-sh/setup-bun@v2
 
       - name: Draft merge checks
@@ -57,12 +60,22 @@ jobs:
           bun install --frozen-lockfile
           bun run check:draft-merge
 
+      # A rerun retains the original run's SHA, even after recovery jobs publish
+      # fresh data. Keep code tests on that SHA, but check today's published data.
+      - name: Read latest published health data
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: .health-data
+          sparse-checkout: public/data
+          persist-credentials: false
+
       # Reads the health record both refresh jobs write; fails on anything a
       # delegate would notice (stale timetable, unread venue copy, Draft-only
       # schedule). See ingestion/health.py.
       - name: Meeting health
         id: health
-        run: node scripts/check-meeting-health.mjs
+        run: node scripts/check-meeting-health.mjs --data-dir .health-data/public/data
 
       # GitHub silently skips scheduled runs when it is busy (8 h without a
       # refresh on 13 Oct). When the data is stale, start the refresh jobs here

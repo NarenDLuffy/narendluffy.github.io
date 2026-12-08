@@ -45,3 +45,4 @@
 
 - [x] CT Plenary schedule (chair notes + per-item comment times) and CT Drafts links
 - [x] CT: show every agenda item's chair Comments (agenda item details / schedule)
+- [x] Fix Verify data reruns reading historical health after successful schedule/Drafts recovery

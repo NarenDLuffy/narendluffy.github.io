@@ -14,6 +14,7 @@
 - Venue mode UI is gated by VENUE_MODE_ENABLED in venueMode.ts (currently off) — plumbing kept for a future HTTPS venue server.
 - Schedule and drafts workflows share the "data-refresh" concurrency group and rebase-retry on push — they commit to the same branch.
 - Generated schedule/drafts data is read live from the GitHub repo copy (bundled copy as fallback) — updates appear without re-publishing.
+- Verify data tests the run's code snapshot but checks health from a separate latest-default-branch checkout — reruns must not report stale data from the original run's SHA after recovery succeeded.
 - The remote meeting FTP host is stored once per meeting in the backend (first delegate to enter it wins) and read by GitHub Actions via /api/public/meeting-ftp-host; FTP login comes from GitHub secrets — browsers can't speak FTP and the host changes each meeting.
 - Schedule documents: an official file (no "Draft" prefix) supersedes every Draft revision of the same family, regardless of version — chairs publish the official copy at meeting start.
 - Live drafts merge reconciles against the live tree during the meeting week: a snapshot file the live server no longer lists is hidden, never deleted, and only when the crawl actually opened its containing folder; crawl and snapshot share the Inbox/drafts root so one upload stays one artifact.
