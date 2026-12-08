@@ -44,3 +44,4 @@
 - [x] Drafts Activity view (threads, versions, Summary #N milestones)
 
 - [x] CT Plenary schedule (chair notes + per-item comment times) and CT Drafts links
+- [x] CT: show every agenda item's chair Comments (agenda item details / schedule)

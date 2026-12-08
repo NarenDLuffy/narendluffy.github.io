@@ -60,3 +60,15 @@ def test_version_numbers_are_not_times():
 def test_ct_drafts_link_by_cp_tdoc_and_leading_agenda_code():
     assert file_code("CP-263202_rev1.docx", {"CP-263202": "20.3"}) == "20.3"
     assert folder_code("20.3 SEAL", {"20.3": "SEAL"}) == "20.3"
+
+
+def test_deadlines_parsed_with_weekday_check():
+    from ingestion.ct_schedule import parse_deadlines
+    c = ("Time plan:\n•\tDay 1:\n\nDeadlines:\n•\t(3) Tdoc submission\t\t\nFri \t27.11.2026 22:30 UTC\n"
+         "•\t(4) Cut-off date\nSun \t29.12.2026 24:00 UTC\n•\t(7) Revisions submission: \t\nMon\t07.12.2026 22:30 (EST)\n"
+         "•\t(8) For the joint session Submission deadlines from SA apply\n")
+    d = parse_deadlines(c)
+    assert [x["number"] for x in d] == [3, 4, 7, 8]
+    assert d[0]["label"] == "Tdoc submission" and d[0]["date"] == "2026-11-27" and d[0]["time"] == "22:30" and d[0]["zone"] == "UTC"
+    assert "warning" in d[1] and "warning" not in d[0]
+    assert d[2]["zone"] == "EST" and d[3]["date"] is None

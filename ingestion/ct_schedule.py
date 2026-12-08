@@ -143,6 +143,48 @@ def comment_times(code: str, title: str, comment: str, days: dict[str, str]):
     return out, problems
 
 
+WD = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+DL_HEAD = re.compile(r"^[•o\-\s]*(?:\((\d+)\)\s*)?(.+?)\s*:?\s*$")
+DL_WHEN = re.compile(r"^\W*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\.?\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})\s*\(?([A-Z]{2,4})?\)?", re.I)
+
+
+def parse_deadlines(comment: str) -> list[dict]:
+    """The "Deadlines:" list in the Proposed Agenda comment, kept as written.
+
+    Each entry: label, date (ISO), time, zone, weekday as written, and a
+    warning when the written weekday doesn't match the date (chair typos)."""
+    m = re.search(r"^\s*Deadlines\s*:", comment, re.I | re.M)
+    if not m:
+        return []
+    lines = [l.strip() for l in comment[m.end():].splitlines() if l.strip()]
+    out, pending = [], None
+    for l in lines:
+        w = DL_WHEN.match(l)
+        if w and pending is not None:
+            wd, d, mo, y, hh, mm, zone = w.groups()
+            warn = None
+            try:
+                iso = date(int(y), int(mo), int(d))
+                if iso.weekday() != WD[wd[:3].lower()]:
+                    warn = f"Notes say {wd[:3]} but {iso.strftime('%d.%m.%Y')} is a {iso.strftime('%a')}"
+                iso_s = iso.isoformat()
+            except ValueError:
+                iso_s, warn = None, f"Unreadable date {d}.{mo}.{y}"
+            out.append({**pending, "date": iso_s, "time": f"{int(hh):02d}:{mm}", "zone": (zone or "").upper() or None,
+                        "asWritten": l.lstrip("•\t "), **({"warning": warn} if warn else {})})
+            pending = None
+            continue
+        if pending is not None:  # a label with no date line (e.g. "SA deadlines apply")
+            out.append({**pending, "date": None, "time": None, "zone": None})
+        h = DL_HEAD.match(l)
+        if not h or (not h.group(1) and out and re.match(r"^[A-Z][a-z]+:$", l)):
+            break
+        pending = {"number": int(h.group(1)) if h.group(1) else None, "label": h.group(2).strip().rstrip(":").strip()}
+    if pending is not None:
+        out.append({**pending, "date": None, "time": None, "zone": None})
+    return out
+
+
 def _session(meeting, room, day, s, e, topic, items, codes, source, cell, note=None) -> Session:
     return Session(
         sessionId=f"{meeting.id}-{_key(day, room.roomId, _fmt(s), topic)}", meetingId=meeting.id,
@@ -162,6 +204,9 @@ def notes_table(doc):
         if "comments" in head and "type" in head and "title" in head:
             return t, head
     return None, None
+
+
+DEADLINES: dict[str, list[dict]] = {}
 
 
 def parse_chair_notes(path: str, meeting: Meeting, source: ScheduleSource):
@@ -186,11 +231,13 @@ def parse_chair_notes(path: str, meeting: Meeting, source: ScheduleSource):
             seen.add(r["ai"])
             agenda.append(AgendaItem(code=r["ai"], meetingId=meeting.id, title=r["title"],
                                      parent=r["ai"].rsplit(".", 1)[0] if "." in r["ai"] else None,
-                                     topicKey=_key(r["title"].lower())[:8]))
+                                     topicKey=_key(r["title"].lower())[:8],
+                                     comment=r["comments"].strip() or None))
     plan = next((r for r in rows if r["type"] == "agenda" and r["title"].lower().startswith("proposed agenda")), None)
     if plan is None:
         return [], [], agenda, ["chair notes: no 'Proposed Agenda' row"]
     days, blocks, joint, end, zone = parse_time_plan(plan["comments"], meeting)
+    DEADLINES[meeting.id] = parse_deadlines(plan["comments"])
     problems: list[str] = []
     main = _room(meeting, "Main", "CT Plenary", 0, main=True)
     # Per-item times from every other row's Comments.
@@ -324,7 +371,7 @@ def build_bundle(pm: PortalMeeting, *, today: date | None = None, max_tries: int
     meeting.schedulePublished = bool(sessions)
     return ScheduleBundle(
         generatedAt=_iso(now), meeting=meeting, rooms=rooms, sessions=sessions,
-        agendaItems=agenda, sources=sources,
+        agendaItems=agenda, sources=sources, deadlines=DEADLINES.get(meeting.id) if used else None,
         ingest=IngestStatus(state="ok", lastSuccessfulAt=_iso(now), lastAttemptAt=_iso(now),
                             message=None if sessions else "No CT chair notes published yet."),
     )

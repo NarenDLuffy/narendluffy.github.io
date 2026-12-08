@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T23:55:57Z",
+  "generatedAt": "2026-12-08T00:08:31Z",
   "meetingId": "ct-114",
   "sessions": [
     {
@@ -397,7 +397,74 @@
   "conflicts": [],
   "ingest": {
     "state": "ok",
-    "lastSuccessfulAt": "2026-12-07T23:55:57Z",
-    "lastAttemptAt": "2026-12-07T23:55:57Z"
-  }
+    "lastSuccessfulAt": "2026-12-08T00:08:31Z",
+    "lastAttemptAt": "2026-12-08T00:08:31Z"
+  },
+  "deadlines": [
+    {
+      "number": 1,
+      "label": "Initial Agenda",
+      "date": "2026-11-23",
+      "time": "13:00",
+      "zone": "UTC",
+      "asWritten": "Mon\t23.11.2026 13:00 UTC"
+    },
+    {
+      "number": 2,
+      "label": "Comments to agenda",
+      "date": "2026-11-26",
+      "time": "22:30",
+      "zone": "UTC",
+      "asWritten": "Thu \t26.11.2026 22:30 UTC"
+    },
+    {
+      "number": 3,
+      "label": "Tdoc submission",
+      "date": "2026-11-27",
+      "time": "22:30",
+      "zone": "UTC",
+      "asWritten": "Fri \t27.11.2026 22:30 UTC"
+    },
+    {
+      "number": 4,
+      "label": "Cut-off date to challenge working agreement(s)",
+      "date": "2026-12-29",
+      "time": "24:00",
+      "zone": "UTC",
+      "asWritten": "Sun \t29.12.2026 24:00 UTC",
+      "warning": "Notes say Sun but 29.12.2026 is a Tue"
+    },
+    {
+      "number": 5,
+      "label": "Meeting Registration",
+      "date": "2026-12-30",
+      "time": "08:00",
+      "zone": "UTC",
+      "asWritten": "Mon\t30.12.2026 08:00 UTC",
+      "warning": "Notes say Mon but 30.12.2026 is a Wed"
+    },
+    {
+      "number": 6,
+      "label": "Initial comment phase",
+      "date": "2026-12-04",
+      "time": "22:30",
+      "zone": "UTC",
+      "asWritten": "Fri \t04.12.2026 22:30 UTC"
+    },
+    {
+      "number": 7,
+      "label": "Revisions submission",
+      "date": "2026-12-07",
+      "time": "22:30",
+      "zone": "EST",
+      "asWritten": "Mon\t07.12.2026 22:30 (EST)"
+    },
+    {
+      "number": 8,
+      "label": "For the joint session RAN, SA, CT Submission deadlines from SA apply",
+      "date": null,
+      "time": null,
+      "zone": null
+    }
+  ]
 }

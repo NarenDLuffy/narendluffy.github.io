@@ -71,6 +71,7 @@ def write_meeting(bundle: ScheduleBundle) -> None:
                 "sessions": data["sessions"],
                 "conflicts": data["conflicts"],
                 "ingest": data["ingest"],
+                **({"deadlines": data["deadlines"]} if data.get("deadlines") else {}),
             },
             indent=2,
         )

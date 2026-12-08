@@ -144,6 +144,8 @@ export interface AgendaItem {
   /** Parent agenda item code, e.g. 10.8 for 10.8.2 */
   parent?: string;
   topicKey?: string;
+  /** The chair's Comments for this item, as written (CT) */
+  comment?: string;
 }
 
 export type ChangeType =
@@ -206,4 +208,18 @@ export interface ScheduleBundle {
   ingest: IngestStatus;
   /** RAN3 only: comebacks from the chair notes. */
   comebacks?: import("@/lib/comebacks").Comeback[];
+  /** CT only: deadlines the chair listed in the notes, as written. */
+  deadlines?: MeetingDeadline[];
+}
+
+export interface MeetingDeadline {
+  number: number | null;
+  label: string;
+  /** ISO date, null when the notes give none (e.g. "SA deadlines apply") */
+  date: string | null;
+  time: string | null;
+  zone: string | null;
+  asWritten?: string;
+  /** e.g. the written weekday doesn't match the date */
+  warning?: string;
 }

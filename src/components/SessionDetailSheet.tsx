@@ -1,3 +1,4 @@
+import { MeetingDeadlineList } from "@/components/MeetingDeadlines";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { BellPlus, Star, Trash2 } from "lucide-react";
@@ -123,6 +124,17 @@ export function SessionDetailSheet({
                               {agendaTitle(bundle.agendaItems, code) ?? (
                                 <span className="text-muted-foreground">Title not published</span>
                               )}
+                              {(() => {
+                                const comment = bundle.agendaItems.find((a) => a.code === code)?.comment;
+                                return comment ? (
+                                  <details className="mt-1">
+                                    <summary className="cursor-pointer text-xs text-muted-foreground">
+                                      Chair's comment
+                                    </summary>
+                                    <p className="mt-1 whitespace-pre-line text-xs text-foreground/80">{comment}</p>
+                                  </details>
+                                ) : null;
+                              })()}
                             </div>
                             <button
                               type="button"
@@ -209,6 +221,15 @@ export function SessionDetailSheet({
                   </ul>
                 </section>
               ) : null}
+              {(() => {
+                const due = (bundle.deadlines ?? []).filter((d) => d.date === session.date);
+                return due.length ? (
+                  <section>
+                    <h3 className="mb-1 text-sm font-semibold">Deadlines this day</h3>
+                    <MeetingDeadlineList deadlines={due} />
+                  </section>
+                ) : null;
+              })()}
               {session.note ? <p className="text-sm text-muted-foreground">{session.note}</p> : null}
             </div>
           </>

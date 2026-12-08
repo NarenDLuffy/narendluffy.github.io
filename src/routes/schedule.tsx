@@ -4,6 +4,7 @@ import { z } from "zod";
 import { CalendarPlus, Crosshair, Search, X } from "lucide-react";
 import type { Session } from "@/types/schedule";
 import { SessionDetailSheet } from "@/components/SessionDetailSheet";
+import { MeetingDeadlines } from "@/components/MeetingDeadlines";
 import { RefreshButton } from "@/components/RefreshButton";
 import { useDeadlines } from "@/hooks/useDeadlines";
 import { activeRooms } from "@/lib/rooms";
@@ -151,6 +152,8 @@ function SchedulePage() {
       <RefreshButton meeting={meeting} bundle={bundle} />
 
       <ScheduleSourcesSummary bundle={bundle} />
+
+      {bundle.deadlines?.length ? <MeetingDeadlines deadlines={bundle.deadlines} /> : null}
 
       <DayTabs days={days} value={day} onChange={(d) => setSearch({ day: d })} />
 

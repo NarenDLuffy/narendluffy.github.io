@@ -187,6 +187,8 @@ class AgendaItem:
     title: str
     parent: str | None = None
     topicKey: str | None = None
+    #: The chair's Comments for this item, as written (CT chair notes).
+    comment: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         return _clean(asdict(self))
@@ -251,6 +253,8 @@ class ScheduleBundle:
     comebacks: list[dict[str, Any]] | None = None
     #: RAN4 only: moderator topic number -> agenda codes ("201" -> ["7.4.2", …]).
     topics: dict[str, list[str]] | None = None
+    #: CT only: deadlines from the chair notes' Proposed Agenda comment.
+    deadlines: list[dict[str, Any]] | None = None
     schemaVersion: int = SCHEMA_VERSION
 
     def to_json(self) -> dict[str, Any]:
@@ -265,4 +269,5 @@ class ScheduleBundle:
             "changes": [c.to_json() for c in self.changes],
             "conflicts": [c.to_json() for c in self.conflicts],
             "ingest": (self.ingest or IngestStatus("ok", self.generatedAt)).to_json(),
+            **({"deadlines": self.deadlines} if self.deadlines else {}),
         }

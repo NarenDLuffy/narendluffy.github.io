@@ -30,6 +30,7 @@ interface ScheduleFile {
   sessions: Session[];
   conflicts?: ScheduleConflict[];
   ingest?: IngestStatus;
+  deadlines?: import("@/types/schedule").MeetingDeadline[];
 }
 
 export interface ScheduleResult {
@@ -99,6 +100,7 @@ export async function loadSchedule(meeting: Meeting): Promise<ScheduleResult> {
         sources,
         changes,
         comebacks,
+        ...(schedule.deadlines?.length ? { deadlines: schedule.deadlines } : {}),
         conflicts: schedule.conflicts ?? [],
         ingest: schedule.ingest ?? {
           state: "ok",
