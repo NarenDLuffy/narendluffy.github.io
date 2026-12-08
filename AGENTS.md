@@ -24,3 +24,4 @@
 - ingestion/ has its own AGENTS.md (schedule parsing and canonical rules) — read it before changing files there.
 - Presence and alerts refresh on a data-free Realtime broadcast "doorbell" (src/lib/doorbell.ts, channel = hash of company code + meeting) with a slow poll fallback — instant updates without exposing the company code or adding polling load.
 - Ingestion downloads go through ingestion/http_cache.py (ETag/Last-Modified under .ingestion-state) — unchanged 3GPP files cost a 304, not a full download.
+- CT ingestion and schedule-watch resolve agenda Tdocs from the meeting-numbered Readme PPTX phase columns; normalize CT/CP prefixes and exclude guidance/MCC references — delegate uploads must not displace chair notes or trigger refreshes. Only an unavailable guide permits the agenda-family fallback; malformed readable guides do not.

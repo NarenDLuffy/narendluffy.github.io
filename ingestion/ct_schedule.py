@@ -1,6 +1,6 @@
 """CT Plenary (TSG CT) schedule from the CT chair's notes DOCX.
 
-* Source: the chair's notes zip (CP-<yy>3004, then 3005, 3006 …) in Meetings
+* Source: the chair's notes zip referenced by Readme_CT_<meeting>.pptx in Meetings
   Sync CT/Inbox during the meeting, or the meeting's own Docs/Inbox before it.
   Each zip holds "-inter" and "-local" copies; "-inter" is read. The newest
   (highest CP number) file holding the notes table wins.
@@ -52,7 +52,68 @@ DAY_RE = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunda
 JOINT_RE = re.compile(r"\bjoin(?:t)?\s+session\b", re.I)
 CODE_LIST_RE = re.compile(r"Agenda\s+Items?\s+((?:\d+(?:\.\d+)*\s*(?:,|and|&)?\s*)+)", re.I)
 LEAD_CODE_RE = re.compile(r"^(\d+(?:\.\d+)+|\d+)\s+\S")
-CP_RE = re.compile(r"CP-(\d{6})\.zip$", re.I)
+CP_RE = re.compile(r"(?:CP|CT)-(\d{6,7})\.zip$", re.I)
+TDOC_REF_RE = re.compile(r"\b(?:CT|CP)[-\s]+(\d{6,7})\b", re.I)
+SYNC_ROOT = SYNC_INBOX.removesuffix("Inbox/")
+
+
+def readme_tdocs(path: str) -> dict[str, list[int]]:
+    """Read only schedule/agenda and CT chair-notes cells, separated by phase."""
+    from pptx import Presentation
+
+    refs: dict[str, list[int]] = {"before": [], "during": []}
+    for slide in Presentation(path).slides:
+        for shape in slide.shapes:
+            if not shape.has_table:
+                continue
+            rows = [[cell.text for cell in row.cells] for row in shape.table.rows]
+            columns: dict[str, int] = {}
+            for row in rows:
+                for index, value in enumerate(row):
+                    if re.search(r"\bbefore\s+meeting\b", value, re.I):
+                        columns["before"] = index
+                    if re.search(r"\bduring\s+meeting\b", value, re.I):
+                        columns["during"] = index
+                if not row:
+                    continue
+                schedule = bool(re.search(r"meeting\s+schedule\s*/\s*agenda", row[0], re.I))
+                notes = bool(re.search(r"draft\s+minutes\s*/\s*notes", row[0], re.I))
+                if not schedule and not notes:
+                    continue
+                for phase, index in columns.items():
+                    if index >= len(row):
+                        continue
+                    body = row[index]
+                    if notes:
+                        chair = re.search(r"CT\s+Chair[’']?s\s+notes\s*:", body, re.I)
+                        if not chair:
+                            continue
+                        body = body[chair.end():]
+                    refs[phase].extend(int(m.group(1)) for m in TDOC_REF_RE.finditer(body))
+    return {phase: list(dict.fromkeys(nums)) for phase, nums in refs.items()}
+
+
+def resolve_readme_tdocs(number: str, folder: str | None, phase: str) -> set[int] | None:
+    """None means unavailable; an unreadable guide never permits guessed Tdocs."""
+    from .live import download_to_temp
+
+    roots = [SYNC_ROOT, *([folder] if folder else [])]
+    if phase not in ("week", "edge"):
+        roots.reverse()
+    for root in dict.fromkeys(roots):
+        url = f"{root}Readme_CT_{number}.pptx"
+        path = download_to_temp(url)
+        if path is None:
+            continue
+        refs = readme_tdocs(path)
+        keys = ["during"] if phase == "week" else ["before", "during"] if phase == "edge" else ["before"]
+        selected = {n for key in keys for n in refs[key]}
+        if not selected:
+            raise ValueError(f"CT guide {url}: no agenda/chair-notes Tdocs for phase {phase}")
+        print(f"  CT guide {url}: {sorted(selected)}")
+        return selected
+    print("  CT guide unavailable: falling back to agenda-family Tdocs only")
+    return None
 
 
 def _m(h: str, mm: str) -> int:
@@ -327,6 +388,12 @@ def build_bundle(pm: PortalMeeting, *, today: date | None = None, max_tries: int
         lastIngestedAt=_iso(now), workingGroup="CT",
     )
     phase = remote_ftp.meeting_phase(pm.start_date, pm.end_date, today)
+    guide_problems: list[str] = []
+    try:
+        referenced = resolve_readme_tdocs(str(pm.number), folder, phase)
+    except Exception as exc:  # noqa: BLE001
+        referenced = set()
+        guide_problems.append(f"CT Readme: {exc}")
     hits: list[tuple[int, str]] = []
     for f in candidate_folders(folder, phase):
         try:
@@ -336,11 +403,9 @@ def build_bundle(pm: PortalMeeting, *, today: date | None = None, max_tries: int
                     hits.append((int(m.group(1)), u))
         except Exception as exc:  # noqa: BLE001
             print(f"  {f}: {exc}")
-    # Chair notes are the meeting's first CP numbers (3001… agenda family); try newest first.
     nums = sorted({n for n, _ in hits})
-    # Chair notes sit in the agenda family (CP-YY30xx); delegate tdocs (CP-YY32xx…) are
-    # newer and more numerous, so newest-first over everything never reached the notes.
-    low = {n for n in nums if n % 1000 < 100} or set(nums[:12])
+    # A readable guide is authoritative; the numeric fallback is only for an absent guide.
+    low = referenced if referenced is not None else {n for n in nums if n % 10000 // 100 == 30}
     ordered = sorted({(n, u) for n, u in hits if n in low}, reverse=True)
     rooms: list[Room] = []
     sessions: list[Session] = []
@@ -367,7 +432,7 @@ def build_bundle(pm: PortalMeeting, *, today: date | None = None, max_tries: int
         used = url
         break
     print(f"  {meeting.name}: phase {phase}; chair notes {used or 'none'}")
-    problems += overlap_problems(sessions)
+    problems += guide_problems + overlap_problems(sessions)
     PROBLEMS[meeting.id] = problems
     sessions.sort(key=lambda s: (s.date, s.startTime, s.roomId))
     meeting.schedulePublished = bool(sessions)

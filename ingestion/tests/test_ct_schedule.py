@@ -89,3 +89,74 @@ def test_chair_notes_found_among_many_newer_delegate_tdocs(monkeypatch):
     c.build_bundle(pm, today=date(2026, 12, 8))
     assert "https://x/CT/Inbox/CP-263005.zip" in tried
     assert not any("CP-2632" in u for u in tried)
+
+
+def guide_file(tmp_path):
+    from pptx import Presentation
+    from pptx.util import Inches
+    p = Presentation()
+    slide = p.slides.add_slide(p.slide_layouts[6])
+    table = slide.shapes.add_table(4, 3, Inches(0), Inches(0), Inches(10), Inches(5)).table
+    rows = [
+        ["", "Before meeting", "During meeting"],
+        ["Meeting schedule / agenda", "Agenda.csv and CT-263001.zip",
+         "CT-263004.zip, then CT-263005.zip then CT-263006.zip in https://10.10.10.10/CT/CT/Inbox"],
+        ["Draft minutes/notes", "Not available",
+         "MCC’s notes: file CP-263099.zip CT Chair’s notes: files CT-263004.zip, then CT-263005.zip then CT-263006.zip"],
+        ["Working Methods / Guidance specific to this group", "CP-263002.zip", "CP-263232.zip"],
+    ]
+    for i, row in enumerate(rows):
+        for j, text in enumerate(row):
+            table.cell(i, j).text = text
+    path = tmp_path / "Readme_CT_114.pptx"
+    p.save(path)
+    return str(path)
+
+
+def test_readme_actual_agenda_cells_exclude_guidance_and_mcc(tmp_path):
+    from ingestion.ct_schedule import readme_tdocs
+    assert readme_tdocs(guide_file(tmp_path)) == {"before": [263001], "during": [263004, 263005, 263006]}
+
+
+def test_readme_phase_selection(monkeypatch, tmp_path):
+    import ingestion.ct_schedule as c
+    import ingestion.live as live
+    path = guide_file(tmp_path)
+    monkeypatch.setattr(live, "download_to_temp", lambda url: path)
+    assert c.resolve_readme_tdocs("114", "https://x/CT_114/", "before") == {263001}
+    assert c.resolve_readme_tdocs("114", "https://x/CT_114/", "week") == {263004, 263005, 263006}
+    assert c.resolve_readme_tdocs("114", "https://x/CT_114/", "edge") == {263001, 263004, 263005, 263006}
+
+
+def test_pipeline_downloads_only_pptx_referenced_tdocs(monkeypatch, tmp_path):
+    from datetime import date
+    from types import SimpleNamespace
+    import ingestion.ct_schedule as c
+    import ingestion.live as live
+    guide = guide_file(tmp_path)
+    urls = [f"https://x/CT/Inbox/CP-{n}.zip" for n in [263001, 263004, 263005, 263006, 263008, 263009, 263232]]
+    monkeypatch.setattr(c, "list_folder", lambda f: urls)
+    tried = []
+    def download(url):
+        if url.endswith(".pptx"):
+            return guide
+        tried.append(url)
+        return None
+    monkeypatch.setattr(live, "download_to_temp", download)
+    pm = SimpleNamespace(slug="ct-114", number=114, type="regular", start_date="2026-12-07",
+                         end_date="2026-12-08", timezone="EST", city="Boston", country="US",
+                         folder_url="https://x/CT_114/", group="CT")
+    c.build_bundle(pm, today=date(2026, 12, 8))
+    assert tried == [f"https://x/CT/Inbox/CP-{n}.zip" for n in [263006, 263005, 263004]]
+
+
+def test_readable_guide_without_references_never_guesses(monkeypatch, tmp_path):
+    import pytest
+    import ingestion.ct_schedule as c
+    import ingestion.live as live
+    from pptx import Presentation
+    path = tmp_path / "empty.pptx"
+    Presentation().save(path)
+    monkeypatch.setattr(live, "download_to_temp", lambda url: str(path))
+    with pytest.raises(ValueError, match="no agenda/chair-notes Tdocs"):
+        c.resolve_readme_tdocs("114", None, "week")

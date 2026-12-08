@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 import { parseListing } from "@/lib/listingParser";
+import { ctReadmeReferences, ctTdocAccept } from "@/lib/ctReadme";
 
 // GitHub's own timer skips/delays scheduled runs for hours when busy. This job
 // (called every 5 minutes by the backend scheduler) starts the timetable
@@ -65,6 +66,31 @@ async function newestInInbox(inbox: string): Promise<{ newest: number; name: str
   return newestIn(folders);
 }
 
+async function newestCt(number: string, edge: boolean): Promise<{ newest: number; name: string }> {
+  const root = CT_INBOX.replace(/Inbox\/$/, "");
+  const guideName = `Readme_CT_${number}.pptx`;
+  let referenced: number[] | null = null;
+  try {
+    const response = await fetch(`${root}${guideName}`, { headers: UA, signal: AbortSignal.timeout(15_000) });
+    if (response.ok) {
+      const refs = ctReadmeReferences(new Uint8Array(await response.arrayBuffer()));
+      referenced = edge ? [...refs.before, ...refs.during] : refs.during;
+      if (referenced.length === 0) throw new Error("No CT agenda Tdocs in guide");
+    } else if (response.status !== 404) {
+      throw new Error(`CT guide HTTP ${response.status}`);
+    }
+  } catch (error) {
+    // A broken/unreachable guide isn't permission to watch unrelated delegate files.
+    console.error("CT guide could not be read", error);
+    return { newest: 0, name: "" };
+  }
+  const [tdoc, guide] = await Promise.all([
+    newestIn([CT_INBOX], (name) => ctTdocAccept(name, referenced)),
+    newestIn([root], (name) => name.toLowerCase() === guideName.toLowerCase()),
+  ]);
+  return guide.newest > tdoc.newest ? guide : tdoc;
+}
+
 export const Route = createFileRoute("/api/public/jobs/schedule-watch")({
   server: {
     handlers: {
@@ -82,7 +108,7 @@ export const Route = createFileRoute("/api/public/jobs/schedule-watch")({
             // Meetings Sync is read only on meeting days and the day after.
             return now >= start && now <= end + DAY;
           },
-        ) as { slug: string; workingGroup?: string }[];
+        ) as { slug: string; workingGroup?: string; meetingNumber?: number | string; endDate: string }[];
         if (live.length === 0) return Response.json({ action: "none", reason: "not meeting week" });
 
         let due = "";
@@ -99,7 +125,7 @@ export const Route = createFileRoute("/api/public/jobs/schedule-watch")({
           const sa1 = m.workingGroup === "SA1" || m.slug.startsWith("sa1-");
           const ct = m.workingGroup === "CT" || m.slug.startsWith("ct-");
           const { newest, name } = ct
-            ? await newestIn([CT_INBOX], (n) => /^CP-\d{2}30\d{2}\.zip$/i.test(n))
+            ? await newestCt(String(m.meetingNumber ?? m.slug.match(/^ct-(\d+)/)?.[1] ?? ""), now > Date.parse(`${m.endDate}T23:59:59Z`))
             : sa1
             ? await newestIn([SA1_AGENDA], (n) => /(breakout.*schedule|agenda for).*\.docx$/i.test(n))
             : sa2
