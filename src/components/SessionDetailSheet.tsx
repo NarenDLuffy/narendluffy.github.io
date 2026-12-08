@@ -1,3 +1,4 @@
+import { topicAgendaItems } from "@/lib/topicAgenda";
 import { MeetingDeadlineList } from "@/components/MeetingDeadlines";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -215,9 +216,31 @@ export function SessionDetailSheet({
                 <section>
                   <h3 className="mb-1 text-sm font-semibold">Topics</h3>
                   <ul className="list-disc space-y-1 pl-5 text-sm">
-                    {session.topics.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
+                    {session.topics.map((t) => {
+                      const linked = topicAgendaItems(t, bundle.agendaItems).filter((a) => a.comment);
+                      return (
+                        <li key={t}>
+                          {linked.length ? (
+                            <details>
+                              <summary className="cursor-pointer underline decoration-dotted underline-offset-2">
+                                {t}
+                              </summary>
+                              {linked.map((a) => (
+                                <div key={a.code} className="mt-1 rounded-md bg-muted px-2 py-1.5 text-xs">
+                                  <div className="font-semibold">
+                                    <span className="mono-code mr-1">{a.code}</span>
+                                    {a.title}
+                                  </div>
+                                  <p className="mt-0.5 whitespace-pre-line">{a.comment}</p>
+                                </div>
+                              ))}
+                            </details>
+                          ) : (
+                            t
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               ) : null}
