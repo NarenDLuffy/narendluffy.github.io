@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "changeId": "start_time_changed-ran-114-55845c3b04-2026-12-08T04:22:21+00:00",
+    "meetingId": "ran-114",
+    "detectedAt": "2026-12-08T04:22:21+00:00",
+    "type": "start_time_changed",
+    "title": "Early items start time changed",
+    "detail": "Start time changed",
+    "agendaItems": [],
+    "sessionId": "ran-114-55845c3b04",
+    "to": "11:00",
+    "sourceIds": [
+      "ran-114-962418c847"
+    ],
+    "from": "14:00"
+  },
+  {
+    "changeId": "end_time_changed-ran-114-55845c3b04-2026-12-08T04:22:21+00:00",
+    "meetingId": "ran-114",
+    "detectedAt": "2026-12-08T04:22:21+00:00",
+    "type": "end_time_changed",
+    "title": "Early items end time changed",
+    "detail": "End time changed",
+    "agendaItems": [],
+    "sessionId": "ran-114-55845c3b04",
+    "to": "12:30",
+    "sourceIds": [
+      "ran-114-962418c847"
+    ],
+    "from": "15:30"
+  },
+  {
+    "changeId": "session_added-ran-114-9459be4a85-2026-12-08T04:22:21+00:00",
+    "meetingId": "ran-114",
+    "detectedAt": "2026-12-08T04:22:21+00:00",
+    "type": "session_added",
+    "title": "6G migration options, early items added",
+    "detail": "New session in the schedule",
+    "agendaItems": [],
+    "sessionId": "ran-114-9459be4a85",
+    "to": "Main 14:00-15:30",
+    "sourceIds": [
+      "ran-114-962418c847"
+    ]
+  },
+  {
+    "changeId": "session_added-ran-114-bf455e28f9-2026-12-08T04:22:21+00:00",
+    "meetingId": "ran-114",
+    "detectedAt": "2026-12-08T04:22:21+00:00",
+    "type": "session_added",
+    "title": "Rel-21 Package (RAN4 NTN) added",
+    "detail": "New session in the schedule",
+    "agendaItems": [],
+    "sessionId": "ran-114-bf455e28f9",
+    "to": "Breakout 18:00-19:00",
+    "sourceIds": [
+      "ran-114-962418c847"
+    ]
+  },
+  {
+    "changeId": "session_removed-ran-114-8b0ec10bcf-2026-12-08T04:22:21+00:00",
+    "meetingId": "ran-114",
+    "detectedAt": "2026-12-08T04:22:21+00:00",
+    "type": "session_removed",
+    "title": "ITU Adhoc removed",
+    "detail": "Session no longer in schedule",
+    "agendaItems": [],
+    "sessionId": "ran-114-8b0ec10bcf",
+    "sourceIds": [
+      "ran-114-d502b0c80b"
+    ],
+    "from": "Main"
+  }
+]
