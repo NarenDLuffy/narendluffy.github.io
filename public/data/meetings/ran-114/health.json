@@ -29,6 +29,8 @@
     "lowConfidenceCount": 0
   },
   "remoteFtp": {
+    "state": "skipped-no-host",
+    "host": null,
     "credentials": true
   },
   "warnings": [
@@ -37,15 +39,15 @@
       "text": "No remote meeting server address is known for this meeting, so the venue copy is not read. Enter it on the Drafts page."
     }
   ],
-  "updatedAt": "2026-12-08T08:32:53Z",
+  "updatedAt": "2026-12-08T14:03:05Z",
   "drafts": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-08T08:32:52Z",
+    "lastSuccessAt": "2026-12-08T14:03:04Z",
     "source": "3GPP sync mirror",
-    "artifactCount": 27,
+    "artifactCount": 34,
     "hiddenCount": 0,
-    "folderCount": 8,
-    "readFolderCount": 8,
-    "eventCount": 24
+    "folderCount": 9,
+    "readFolderCount": 9,
+    "eventCount": 32
   }
 }
