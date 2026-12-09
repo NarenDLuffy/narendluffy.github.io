@@ -3,9 +3,9 @@
   "meetingId": "ran-114",
   "schedule": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-09T02:35:00Z",
-    "lastAttemptAt": "2026-12-09T02:35:00Z",
-    "sessionCount": 42,
+    "lastSuccessAt": "2026-12-09T16:34:54Z",
+    "lastAttemptAt": "2026-12-09T16:34:54Z",
+    "sessionCount": 44,
     "roomCount": 2,
     "dates": [
       "2026-12-07",
@@ -17,7 +17,7 @@
     "sources": [
       {
         "label": "RAN Plenary time plan",
-        "fileName": "RAN#114 time plan v05.zip",
+        "fileName": "RAN#114 time plan v07.zip",
         "origin": "public"
       }
     ],
@@ -29,21 +29,10 @@
     "lowConfidenceCount": 0
   },
   "remoteFtp": {
-    "state": "skipped-no-host",
-    "host": null,
     "credentials": true
   },
-  "warnings": [
-    {
-      "level": "warn",
-      "text": "Timetable last rebuilt 13 h ago \u2014 the refresh is not keeping up."
-    },
-    {
-      "level": "info",
-      "text": "No remote meeting server address is known for this meeting, so the venue copy is not read. Enter it on the Drafts page."
-    }
-  ],
-  "updatedAt": "2026-12-09T16:09:10Z",
+  "warnings": [],
+  "updatedAt": "2026-12-09T16:35:14Z",
   "drafts": {
     "state": "ok",
     "lastSuccessAt": "2026-12-09T16:09:07Z",
