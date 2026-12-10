@@ -35,19 +35,23 @@
   },
   "warnings": [
     {
+      "level": "warn",
+      "text": "Timetable last rebuilt 11 h ago \u2014 the refresh is not keeping up."
+    },
+    {
       "level": "info",
       "text": "No remote meeting server address is known for this meeting, so the venue copy is not read. Enter it on the Drafts page."
     }
   ],
-  "updatedAt": "2026-12-09T18:38:57Z",
+  "updatedAt": "2026-12-10T06:15:53Z",
   "drafts": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-09T18:38:55Z",
+    "lastSuccessAt": "2026-12-10T06:15:51Z",
     "source": "3GPP sync mirror",
-    "artifactCount": 89,
+    "artifactCount": 94,
     "hiddenCount": 0,
-    "folderCount": 11,
-    "readFolderCount": 11,
-    "eventCount": 89
+    "folderCount": 12,
+    "readFolderCount": 12,
+    "eventCount": 95
   }
 }
