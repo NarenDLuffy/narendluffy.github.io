@@ -29,13 +29,11 @@
     "lowConfidenceCount": 0
   },
   "remoteFtp": {
+    "state": "skipped-no-host",
+    "host": null,
     "credentials": true
   },
   "warnings": [
-    {
-      "level": "warn",
-      "text": "Timetable last rebuilt 13 h ago \u2014 the refresh is not keeping up."
-    },
     {
       "level": "info",
       "text": "2 file(s) the meeting server no longer holds are hidden."
@@ -45,10 +43,10 @@
       "text": "No remote meeting server address is known for this meeting, so the venue copy is not read. Enter it on the Drafts page."
     }
   ],
-  "updatedAt": "2026-12-10T21:39:02Z",
+  "updatedAt": "2026-12-10T23:08:44Z",
   "drafts": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-10T21:38:59Z",
+    "lastSuccessAt": "2026-12-10T23:08:41Z",
     "source": "3GPP sync mirror",
     "artifactCount": 94,
     "hiddenCount": 2,
