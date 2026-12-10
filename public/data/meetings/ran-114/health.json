@@ -3,8 +3,8 @@
   "meetingId": "ran-114",
   "schedule": {
     "state": "ok",
-    "lastSuccessAt": "2026-12-10T07:51:25Z",
-    "lastAttemptAt": "2026-12-10T07:51:25Z",
+    "lastSuccessAt": "2026-12-10T21:38:25Z",
+    "lastAttemptAt": "2026-12-10T21:38:25Z",
     "sessionCount": 45,
     "roomCount": 2,
     "dates": [
@@ -29,17 +29,15 @@
     "lowConfidenceCount": 0
   },
   "remoteFtp": {
-    "state": "skipped-no-host",
-    "host": null,
     "credentials": true
   },
   "warnings": [
     {
-      "level": "info",
-      "text": "No remote meeting server address is known for this meeting, so the venue copy is not read. Enter it on the Drafts page."
+      "level": "warn",
+      "text": "Drafts last scanned 10 h ago \u2014 the refresh is not keeping up."
     }
   ],
-  "updatedAt": "2026-12-10T10:50:08Z",
+  "updatedAt": "2026-12-10T21:38:37Z",
   "drafts": {
     "state": "ok",
     "lastSuccessAt": "2026-12-10T10:50:06Z",
